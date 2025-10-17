@@ -1,0 +1,124 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Open+Sans:wght@400;600&display=swap');
+  
+  body {
+
+    background: rgba(221, 137, 40, 0.3);
+  }
+  .form-container {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    max-width: 600px;
+    margin: 2rem auto;
+    font-family: 'Open Sans', sans-serif;
+  }
+
+  .form-container h2 {
+    font-family: 'Pacifico', cursive;
+    color: #5A3E2B;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+
+  .form-group {
+    margin-bottom: 1.2rem;
+  }
+
+  .form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #444;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: 'Open Sans', sans-serif;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: #D2691E;
+    outline: none;
+    box-shadow: 0 0 6px rgba(210,105,30,0.3);
+  }
+
+  .btn {
+    padding: 0.7rem 1.5rem;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: 0.3s;
+  }
+
+  .btn-primary {
+    background: #5A3E2B;
+    color: #fff;
+    width: 100%;
+  }
+
+  .btn-primary:hover {
+    background: #D2691E;
+  }
+
+  .btn-secondary {
+    background: #ccc;
+    color: #333;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+  }
+
+  .btn-secondary:hover {
+    background: #aaa;
+  }
+  .form-group select {
+  appearance: none;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml;utf8,<svg fill='black' height='20' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M5 8l5 5 5-5z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1rem;
+}
+
+</style>
+
+<div class="form-container">
+ <h2>{{ button_label is defined ? button_label ~ ' Stock' : 'Add Stock' }}</h2>
+
+  {{ form_start(form) }}
+    <div class="form-group">
+      {{ form_label(form.product, 'Product') }}
+      {{ form_widget(form.product) }}
+    </div>
+
+    <div class="form-group">
+      {{ form_label(form.quantity, 'Quantity') }}
+      {{ form_widget(form.quantity) }}
+    </div>
+
+    <div class="form-group">
+      {{ form_label(form.lastUpdated, 'Last Updated') }}
+      {{ form_widget(form.lastUpdated) }}
+    </div>
+
+    <button class="btn btn-primary">{{ button_label|default('Save') }}</button>
+  {{ form_end(form) }}
+
+  <div style="text-align:center; margin-top:1rem;">
+    <a href="{{ path('app_stocks_index') }}" class="btn btn-secondary">← Back to List</a>
+
+</div>

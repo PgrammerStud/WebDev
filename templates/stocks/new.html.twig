@@ -1,0 +1,7 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Stock{% endblock %}
+
+{% block body %}
+  {{ include('stocks/_form.html.twig', {'button_label': 'Save'}) }}
+{% endblock %}
